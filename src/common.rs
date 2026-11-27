@@ -1227,6 +1227,17 @@ pub fn get_app_name() -> String {
     hbb_common::config::APP_NAME.read().unwrap().clone()
 }
 
+/// Name shown to users (window titles, tray, translations). Internal name stays ASCII.
+#[inline]
+pub fn get_display_app_name() -> String {
+    let name = get_app_name();
+    if name == "XiaochaiRemote" {
+        "小柴远程".to_owned()
+    } else {
+        name
+    }
+}
+
 #[inline]
 pub fn is_rustdesk() -> bool {
     hbb_common::config::APP_NAME.read().unwrap().eq("RustDesk")

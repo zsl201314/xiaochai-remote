@@ -3060,8 +3060,14 @@ int versionCmp(String v1, String v2) {
   return bind.versionToNumber(v: v1) - bind.versionToNumber(v: v2);
 }
 
-String getWindowName({WindowType? overrideType}) {
+/// Must match `get_display_app_name()` in src/common.rs (Windows deep links find the main window by title).
+String get displayAppName {
   final name = bind.mainGetAppNameSync();
+  return name == 'XiaochaiRemote' ? '小柴远程' : name;
+}
+
+String getWindowName({WindowType? overrideType}) {
+  final name = displayAppName;
   switch (overrideType ?? kWindowType) {
     case WindowType.Main:
       return name;
