@@ -2552,7 +2552,7 @@ fn load_xiaochai_presets() {
     for k in [
         "hide-server-settings",
         "hide-websocket-settings",
-        "hide-help-cards",
+        // keep help cards: on macOS they ask for Screen Recording / Input Monitoring / Accessibility
         "hide-powered-by-me",
     ] {
         b.insert(k.to_owned(), "Y".to_owned());
