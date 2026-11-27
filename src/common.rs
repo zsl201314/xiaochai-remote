@@ -2541,6 +2541,7 @@ fn load_xiaochai_presets() {
     drop(o);
     let mut d = config::DEFAULT_DISPLAY_SETTINGS.write().unwrap();
     for (k, v) in [
+        ("view_style", "adaptive"),
         ("image_quality", "balanced"),
         ("custom-fps", "60"),
         ("codec-preference", "auto"),
